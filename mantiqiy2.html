@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantiqiy 2</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+background:#f5f5f5;
+}
+
+.container{
+max-width:700px;
+margin-top:40px;
+}
+
+.card{
+border-radius:15px;
+}
+
+.question{
+font-size:22px;
+font-weight:bold;
+}
+
+.option{
+margin-top:10px;
+}
+
+#nextBtn{
+display:none;
+}
+
+#result{
+display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2 class="text-center">
+🧠 Mantiqiy 2
+</h2>
+
+<hr>
+
+<div id="quiz">
+
+<div class="question" id="question"></div>
+
+<div id="answers"></div>
+
+<button
+id="nextBtn"
+class="btn btn-success w-100 mt-4"
+onclick="nextQuestion()">
+Keyingi savol
+</button>
+
+</div>
+
+<div id="result">
+
+<h2 class="text-center">
+🎉 Test tugadi
+</h2>
+
+<h3 id="score"></h3>
+
+<a
+href="index.html"
+class="btn btn-primary w-100">
+Bosh sahifa
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"Bir ota va uning o'g'li avtohalokatga uchradi. Ota vafot etdi. Bolani shifoxonaga olib borishdi. Jarroh bolani ko'rib: «Bu mening o'g'lim!» dedi. Qanday qilib?",
+
+answers:[
+"Ota tirik qolgan",
+"Asrab olgan ota",
+"Jarroh uning onasi",
+"Tog'asi"
+],
+
+correct:2,
+
+explanation:"Jarroh ayol bo'lishi mumkin."
+},
+
+{
+
+question:"5 ta qush daraxtda o'tirgan edi. Ovchi bittasini otdi. Daraxtda nechta qush qoldi?",
+
+answers:[
+"4",
+"1",
+"5",
+"0"
+],
+
+correct:3,
+
+explanation:"O'q ovozidan qolgan qushlar uchib ketadi."
+},
+
+{
+
+question:"Bir g'ishtning og'irligi 1 kg va yana yarim g'isht og'irligiga teng. Bir g'isht necha kg?",
+
+answers:[
+"1.5 kg",
+"2 kg",
+"3 kg",
+"2.5 kg"
+],
+
+correct:1,
+
+explanation:"Tenglama: x = 1 + x/2. Javob: 2 kg."
+},
+
+{
+
+question:"30 ni yarmiga bo'lib, ustiga 10 qo'shsangiz nechchi bo'ladi?",
+
+answers:[
+"25",
+"20",
+"30",
+"70"
+],
+
+correct:3,
+
+explanation:"30 ÷ 0.5 = 60. So'ng 10 qo'shiladi: 70."
+}
+
+];
+
+
+let currentQuestion=0;
+let score=0;
+
+
+const question=document.getElementById("question");
+const answers=document.getElementById("answers");
+const nextBtn=document.getElementById("nextBtn");
+
+
+loadQuestion();
+
+
+function loadQuestion(){
+
+nextBtn.style.display="none";
+
+question.innerHTML=
+(currentQuestion+1)+". "+questions[currentQuestion].question;
+
+answers.innerHTML="";
+
+
+questions[currentQuestion].answers.forEach((answer,index)=>{
+
+
+let button=document.createElement("button");
+
+button.innerHTML=answer;
+
+button.className=
+"btn btn-outline-primary option w-100";
+
+
+button.onclick=()=>selectAnswer(index);
+
+
+answers.appendChild(button);
+
+
+});
+
+}
+
+
+
+function selectAnswer(index){
+
+let buttons=document.querySelectorAll(".option");
+
+buttons.forEach(btn=>btn.disabled=true);
+
+
+
+if(index===questions[currentQuestion].correct){
+
+buttons[index].classList.remove("btn-outline-primary");
+buttons[index].classList.add("btn-success");
+
+score++;
+
+
+}else{
+
+
+buttons[index].classList.remove("btn-outline-primary");
+buttons[index].classList.add("btn-danger");
+
+
+buttons[questions[currentQuestion].correct]
+.classList.remove("btn-outline-primary");
+
+
+buttons[questions[currentQuestion].correct]
+.classList.add("btn-success");
+
+
+}
+
+
+nextBtn.style.display="block";
+
+}
+
+
+
+
+function nextQuestion(){
+
+currentQuestion++;
+
+
+if(currentQuestion < questions.length){
+
+loadQuestion();
+
+
+}else{
+
+
+document.getElementById("quiz").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+
+let text="";
+
+
+questions.forEach((q,i)=>{
+
+
+text+=`
+
+<hr>
+
+<h5>
+${i+1}. Savol: ${q.question}
+</h5>
+
+
+<p>
+A) ${q.answers[0]} <br>
+B) ${q.answers[1]} <br>
+C) ${q.answers[2]} <br>
+D) ${q.answers[3]}
+</p>
+
+
+<p>
+✅ Javob: ${q.answers[q.correct]}
+</p>
+
+
+<p>
+<b>Izoh:</b> ${q.explanation}
+</p>
+
+`;
+
+});
+
+
+document.getElementById("score").innerHTML=
+"Natijangiz: <b>"+score+" / "+questions.length+"</b>"+text;
+
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

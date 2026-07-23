@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mantiqiyroq 2</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#eef2f7;
+}
+
+.container{
+max-width:700px;
+margin-top:40px;
+}
+
+.card{
+border-radius:20px;
+}
+
+.question{
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.option{
+margin-top:10px;
+}
+
+#nextBtn{
+display:none;
+}
+
+#result{
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2 class="text-center">
+🧠 Mantiqiyroq 2
+</h2>
+
+<hr>
+
+<div id="quiz">
+
+<div id="question" class="question"></div>
+
+<div id="answers"></div>
+
+<button
+id="nextBtn"
+class="btn btn-success w-100 mt-4"
+onclick="nextQuestion()">
+Keyingi savol
+</button>
+
+</div>
+
+<div id="result">
+
+<h2 class="text-center">
+🎉 Test tugadi
+</h2>
+
+<h3 id="score"></h3>
+
+<a
+href="index.html"
+class="btn btn-primary w-100">
+Bosh sahifa
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"Bir xonada 3 ta kalit va boshqa xonada 3 ta lampochka bor. Siz kalitlarni xohlagancha yoqib-o'chirib, lampochkalar xonasiga faqat bir marta kira olasiz. Qaysi kalit qaysi lampochkani yoqishini qanday aniqlaysiz?",
+
+answers:[
+"Taxmin qilaman",
+"Bittasini yoqaman",
+"Bir kalitni yoqib bir necha daqiqa kutaman, o'chiraman, ikkinchisini yoqaman va ichkariga kirib issiq/o'chgan/yonib turgan lampochkalarga qarayman",
+"Aniqlab bo'lmaydi"
+],
+
+correct:2,
+
+explanation:"Lampochkaning issiqligidan ham foydalaniladi."
+},
+
+{
+
+question:"Siz poygada ikkinchi o'rinda ketayotgan yuguruvchini quvib o'tdingiz. Endi nechanchi o'rindasiz?",
+
+answers:[
+"Birinchi",
+"Ikkinchi",
+"Uchinchi",
+"To'rtinchi"
+],
+
+correct:1,
+
+explanation:"Siz ikkinchi o'rindagini quvib o'tdingiz, uning o'rnini egallaysiz."
+},
+
+{
+
+question:"Bir odamning 4 ta qizi bor. Har bir qizning bittadan ukasi bor. Bu odamning nechta farzandi bor?",
+
+answers:[
+"8",
+"5 ta qiz",
+"5",
+"9"
+],
+
+correct:2,
+
+explanation:"To'rtta qizning barchasining ukasi bitta."
+},
+
+{
+
+question:"Qaysi narsa sizniki, lekin uni sizdan ko'ra boshqalar ko'proq ishlatadi?",
+
+answers:[
+"Telefon",
+"Uy",
+"Mashina",
+"Ismingiz"
+],
+
+correct:3,
+
+explanation:"Odamlar sizga murojaat qilganda ismingizni sizdan ko'ra ko'proq aytishadi."
+}
+
+];
+
+
+let currentQuestion=0;
+let score=0;
+
+
+const question=document.getElementById("question");
+const answers=document.getElementById("answers");
+const nextBtn=document.getElementById("nextBtn");
+
+
+loadQuestion();
+
+
+function loadQuestion(){
+
+nextBtn.style.display="none";
+
+question.innerHTML=
+(currentQuestion+1)+". "+questions[currentQuestion].question;
+
+answers.innerHTML="";
+
+
+questions[currentQuestion].answers.forEach((answer,index)=>{
+
+const button=document.createElement("button");
+
+button.innerHTML=answer;
+
+button.className=
+"btn btn-outline-primary option w-100";
+
+button.onclick=()=>selectAnswer(index);
+
+answers.appendChild(button);
+
+});
+
+}
+
+
+
+function selectAnswer(index){
+
+const buttons=document.querySelectorAll(".option");
+
+buttons.forEach(btn=>btn.disabled=true);
+
+
+if(index===questions[currentQuestion].correct){
+
+buttons[index].classList.remove("btn-outline-primary");
+buttons[index].classList.add("btn-success");
+
+score++;
+
+}else{
+
+buttons[index].classList.remove("btn-outline-primary");
+buttons[index].classList.add("btn-danger");
+
+
+buttons[questions[currentQuestion].correct]
+.classList.remove("btn-outline-primary");
+
+
+buttons[questions[currentQuestion].correct]
+.classList.add("btn-success");
+
+}
+
+
+nextBtn.style.display="block";
+
+}
+
+
+
+function nextQuestion(){
+
+currentQuestion++;
+
+
+if(currentQuestion < questions.length){
+
+loadQuestion();
+
+}else{
+
+
+document.getElementById("quiz").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+
+let text="";
+
+
+questions.forEach((q,i)=>{
+
+let options="";
+
+q.answers.forEach((a,index)=>{
+
+let letter=["A","B","C","D"][index];
+
+if(index===q.correct){
+
+options+=`✅ ${letter}) ${a}<br>`;
+
+}else{
+
+options+=`${letter}) ${a}<br>`;
+
+}
+
+});
+
+
+text+=`
+
+<hr>
+
+<h5>
+${i+1}. Savol: ${q.question}
+</h5>
+
+<p>${options}</p>
+
+<p>
+<b>Izoh:</b> ${q.explanation}
+</p>
+
+`;
+
+});
+
+
+document.getElementById("score").innerHTML=
+"Natijangiz: <b>"+score+" / "+questions.length+"</b>"+text;
+
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

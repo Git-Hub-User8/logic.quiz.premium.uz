@@ -1,0 +1,118 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    min-height:100vh;
+}
+
+.navbar{
+    background:linear-gradient(90deg,#0d6efd,#6610f2)!important;
+}
+
+.navbar-brand{
+    font-size:24px;
+    font-weight:700;
+}
+
+.card{
+    border:none;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+.card-body{
+    padding:35px;
+}
+
+.card h2{
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#666;
+}
+
+.btn{
+    border-radius:12px;
+    padding:12px;
+    font-weight:600;
+}
+
+.btn-success{
+    background:#198754;
+}
+
+.btn-primary{
+    background:#0d6efd;
+}
+
+.btn-warning{
+    color:#fff;
+}
+
+.btn-danger{
+    background:#dc3545;
+}
+
+.premium-card{
+    border:2px solid gold;
+    background:linear-gradient(135deg,#fff7cc,#ffffff);
+}
+
+.modal-content{
+    border-radius:20px;
+}
+
+.modal-header{
+    background:#0d6efd;
+    color:#fff;
+}
+
+.form-control{
+    height:55px;
+    border-radius:12px;
+}
+
+footer{
+    margin-top:60px;
+    padding:20px;
+    text-align:center;
+    color:#777;
+}
+
+.lock-icon{
+    font-size:50px;
+    color:gold;
+}
+
+.price{
+    color:#dc3545;
+    font-size:25px;
+    font-weight:700;
+}
+
+@media(max-width:768px){
+
+.card-body{
+padding:25px;
+}
+
+.card h2{
+font-size:24px;
+}
+
+}
